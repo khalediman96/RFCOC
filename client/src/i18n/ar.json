@@ -1,0 +1,741 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "saveDraft": "حفظ كمسودة",
+    "submit": "إرسال",
+    "cancel": "إلغاء",
+    "search": "بحث",
+    "all": "الكل",
+    "back": "رجوع",
+    "continue": "متابعة",
+    "logout": "تسجيل الخروج",
+    "language": "اللغة",
+    "notifications": "الإشعارات",
+    "noSectionHeadBanner": "لا يوجد لديك رئيس قسم مباشر في مصفوفة التقارير، وبالتالي لا يمكن إرسال طلب شهادة الالتزام. احفظه كمسودة واطلب من شؤون المستفيدين تحديث المصفوفة."
+  },
+  "gateway": {
+    "title": "طلب شهادة الالتزام (RCOC)",
+    "baSector": "شؤون المستفيدين",
+    "apSector": "الطلبات",
+    "enterPortal": "الدخول إلى البوابة",
+    "flow": {
+      "title": "المسار من البداية إلى النهاية",
+      "subtitle": "تابع المسار من تقديم مدير الحالة حتى نتيجة قطاع الطلبات.",
+      "back": "رجوع",
+      "next": "التالي",
+      "done": "تم",
+      "complete": "أُغلق الطلب — إنشاء شهادة التزام، أو دمج في شهادة مفتوحة، أو رفض.",
+      "steps": {
+        "cm": {
+          "title": "مدير الحالة",
+          "short": "مسودة وإرسال",
+          "body": "يبحث مدير الحالة عن الأسرة، يعد الطلب، ويرسله إلى رئيس قسم شؤون المستفيدين."
+        },
+        "baHead": {
+          "title": "رئيس قسم شؤون المستفيدين",
+          "short": "مراجعة وقرار",
+          "body": "يعتمد رئيس القسم (تحويل أو تعليق لشهادة مفتوحة)، يعيد للتعديل، أو يرفض مع تعليق."
+        },
+        "openCoc": {
+          "title": "فحص شهادة الالتزام المفتوحة",
+          "short": "تعليق أو متابعة",
+          "body": "إن وُجدت شهادة مفتوحة يُعلّق الطلب؛ وإلا ينتقل إلى قائمة انتظار الطلبات."
+        },
+        "applications": {
+          "title": "الطلبات",
+          "short": "استلام وقرار",
+          "body": "يستلم رئيس قسم الطلبات من قائمة المجموعة، ثم يعتمد أو يرفض الطلب."
+        },
+        "outcome": {
+          "title": "النتيجة",
+          "short": "شهادة أو رفض",
+          "body": "الاعتماد ينشئ شهادة التزام أو يدمجها في شهادة مفتوحة؛ الرفض يغلق الطلب مع تعليق في المسار."
+        }
+      }
+    }
+  },
+  "status": {
+    "IN_PREPARATION": "قيد الإعداد",
+    "PENDING_BA_SECTION_HEAD": "بانتظار موافقة رئيس قسم شؤون المستفيدين",
+    "RETURNED_TO_CM": "أُعيد إلى مدير الحالة للتعديل",
+    "WAITING_FOR_OPEN_COC": "بانتظار شهادة الالتزام المفتوحة",
+    "PENDING_AP_SECTION_HEAD": "بانتظار موافقة رئيس قسم الطلبات",
+    "MERGED_INTO_OPEN_COC": "مدمج في شهادة الالتزام المفتوحة",
+    "COC_CREATED": "تم إنشاء شهادة الالتزام",
+    "REJECTED_BY_BA": "مرفوض من شؤون المستفيدين",
+    "REJECTED_BY_AP": "مرفوض من قطاع الطلبات"
+  },
+  "requestTypes": {
+    "REPLACE_HOH": "استبدال رب الأسرة",
+    "ADDITIONAL_INCOME": "دخل إضافي للأسرة",
+    "INCORRECT_DETAILS": "بيانات أسرة غير صحيحة",
+    "OTHER": "أسباب أخرى",
+    "EMPOWERED": "تم تمكين أحد أفراد الأسرة"
+  },
+  "portal": {
+    "portalName": "بوابة شؤون المستفيدين",
+    "tammReference": "تـم",
+    "navRequests": "طلبات شهادة الالتزام",
+    "navNewRequest": "طلب جديد",
+    "footer": "هيئة دعم المجتمع — أبوظبي",
+    "footerCopyright": "جميع الحقوق محفوظة لهيئة دعم المجتمع — أبوظبي © {year}",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
+    "languageToggle": "اللغة",
+    "themeToggle": "المظهر",
+    "breadcrumbHome": "الرئيسية",
+    "portalTabs": {
+      "socialSupport": "الدعم الاجتماعي",
+      "familyGrowth": "نمو الأسرة",
+      "legalCases": "القضايا القانونية",
+      "beneficiaryAffairs": "شؤون المستفيدين",
+      "debtRecovery": "استرداد الديون",
+      "followUp": "طلبات المتابعة"
+    },
+    "subNav": {
+      "socialCases": "الحالات الاجتماعية",
+      "employmentVerification": "التحقق من التوظيف",
+      "requestsForCoc": "طلبات شهادة الالتزام"
+    }
+  },
+  "ba": {
+    "requestsTitle": "طلبات شهادة الالتزام",
+    "cmSubtitle": "عرض مدير الحالة — الطلبات التي أنشأتها عبر جميع التبويبات",
+    "baSubtitle": "طلبات شؤون المستفيدين حسب دورك",
+    "newRequest": "طلب جديد",
+    "reportingMatrix": "مصفوفة التقارير",
+    "filtersTitle": "بحث الطلبات",
+    "searchLabel": "بحث",
+    "filtersPlaceholder": "ابحث برقم الطلب أو رقم الدعم أو هوية أي فرد",
+    "totalRequests": "إجمالي الطلبات",
+    "listEmpty": {
+      "title": "لا توجد طلبات",
+      "filteredHint": "جرّب تعديل عوامل التصفية أو معايير البحث.",
+      "unfilteredHint": "لا توجد طلبات في هذا العرض بعد."
+    },
+    "list": {
+      "requestId": "رقم الطلب",
+      "headOfHousehold": "رب الأسرة",
+      "typeAndReason": "النوع والسبب",
+      "createdOn": "تاريخ الإنشاء",
+      "assignedBaSh": "رئيس قسم شؤون المستفيدين",
+      "assignedApSh": "رئيس قسم الطلبات المعيّن",
+      "currentStatus": "الحالة الحالية",
+      "unassigned": "—"
+    },
+    "baSh": {
+      "breadcrumb": "طلبات إنشاء تغيير الظروف المعيشية",
+      "pageTitle": "طلبات إنشاء تغيير الظروف المعيشية",
+      "pageSubtitle": "تقديم ومتابعة وإدارة طلبات تغيير ظروف الأسرة (COC).",
+      "segments": {
+        "my": "طلباتي",
+        "team": "طلبات الفريق",
+        "other": "طلبات رؤساء الأقسام الآخرين"
+      },
+      "filterTitle": {
+        "my": "تصفية طلباتي",
+        "team": "تصفية طلبات الفريق",
+        "other": "تصفية طلبات رؤساء الأقسام الآخرين"
+      }
+    },
+    "cm": {
+      "breadcrumb": "طلبات إنشاء تغيير الظروف المعيشية",
+      "pageTitle": "طلبات إنشاء تغيير الظروف المعيشية",
+      "pageSubtitle": "تقديم ومتابعة وإدارة طلبات تغيير ظروف الأسرة (COC).",
+      "filterTitle": "تصفية الطلبات",
+      "extractExcel": "تصدير Excel",
+      "searchApplications": "بحث الطلبات",
+      "searchPlaceholder": "ابحث برقم الطلب أو اسم مقدم الطلب أو الهوية أو الجوال",
+      "statusLabel": "الحالة",
+      "selectStatus": "اختر الحالة",
+      "moreFilters": "مزيد من الفلاتر",
+      "advancedFilters": {
+        "title": "فلاتر متقدمة",
+        "subtitle": "قم بتضييق القائمة بمعايير إضافية.",
+        "requestType": "نوع الطلب",
+        "requestStatus": "حالة الطلب",
+        "cocStatus": "حالة شهادة الالتزام",
+        "createdBy": "أنشئ بواسطة",
+        "assignedTo": "مُسند إلى",
+        "dueDate": "تاريخ الاستحقاق",
+        "from": "من",
+        "to": "إلى",
+        "datePlaceholder": "(يوم/شهر/سنة)",
+        "dueFrom": "تاريخ الاستحقاق من",
+        "dueTo": "تاريخ الاستحقاق إلى",
+        "any": "الكل",
+        "clear": "مسح",
+        "apply": "تطبيق",
+        "createdByOptions": {
+          "me": "أنا",
+          "caseManager2": "مدير الحالة 2",
+          "system": "النظام"
+        },
+        "assignedToOptions": {
+          "caseManager": "مدير الحالة",
+          "baSectionHead": "رئيس قسم شؤون المستفيدين",
+          "apSectionHead": "رئيس قسم الطلبات"
+        }
+      },
+      "newRequestCta": "طلب تغيير ظروف معيشية جديد",
+      "paginationRange": "{start} إلى {end} من {total} سجل",
+      "buckets": {
+        "all": "الكل",
+        "drafts_returned": "المسودات والمعادة",
+        "in_progress": "قيد التنفيذ",
+        "closed": "مغلقة"
+      }
+    }
+  },
+  "ap": {
+    "breadcrumb": "الطلبات",
+    "pageTitle": "قائمة انتظار الطلبات",
+    "pageSubtitle": "راجع طلبات شهادة الالتزام المحالة إلى قطاع الطلبات، واختر من قائمة الانتظار، ثم وافق أو ارفض.",
+    "filterTitle": "تصفية طلبات قطاع الطلبات",
+    "queueTitle": "قائمة انتظار الطلبات",
+    "groupAll": "الكل",
+    "groupUnassigned": "غير مُسند",
+    "groupMine": "طلباتي",
+    "groups": {
+      "all": "الكل",
+      "unassigned": "غير مُسند",
+      "mine": "مُسند إليّ"
+    }
+  },
+  "wizard": {
+    "step1": "بيانات الأسرة",
+    "step2": "التغييرات المطلوبة",
+    "step3": "مراجعة وإرسال",
+    "newRequest": {
+      "pageTitle": "طلب تغيير ظروف معيشية جديد",
+      "subtitle": "ابدأ طلب تغيير ظروف معيشية جديدًا بتحديد الأسرة وإكمال البيانات المطلوبة.",
+      "lookupTitle": "بيانات الأسرة",
+      "lookupHint": "ابحث برقم SSP أو هوية رب الأسرة.",
+      "lookupPlaceholder": "أدخل رقم SSP أو هوية رب الأسرة الإماراتية",
+      "lookupSearching": "جاري البحث عن الأسرة…",
+      "notFound": "لم يتم العثور على الأسرة",
+      "applicationRejected": "تم رفض طلب هذه الأسرة. لا يمكن بدء طلب شهادة التزام جديد.",
+      "hasOpenRcoc": "تحذير: توجد طلبات شهادة التزام نشطة أخرى لهذه الأسرة: {number}",
+      "requestTypeLabel": "نوع الطلب",
+      "justificationLabel": "المبرر",
+      "justificationPlaceholder": "صف تغير الظروف",
+      "submitFailed": "فشل الإرسال",
+      "saveDraftFailed": "تعذر حفظ المسودة",
+      "cancelFailed": "تعذر إلغاء الطلب",
+      "loadDraft": "جارٍ تحميل المسودة…",
+      "loadDraftFailed": "تعذر فتح هذه المسودة"
+    },
+    "draftSaved": {
+      "label": "تم حفظ المسودة:"
+    },
+    "removeChangeSheet": {
+      "title": "إزالة التغيير المطلوب؟",
+      "lead": "هل أنت متأكد أنك تريد إزالة هذا التغيير؟",
+      "close": "إغلاق",
+      "confirm": "نعم، إزالة"
+    },
+    "submitSheet": {
+      "title": "تقديم الطلب؟",
+      "lead1": "يُعيَّن تلقائيًا إلى رئيس القسم المباشر لديك مع إشعار.",
+      "lead2": "لا يمكنك تعديله بعد التقديم إلا إذا أُعيد إليك.",
+      "backToReview": "العودة للمراجعة",
+      "confirm": "تأكيد وإرسال",
+      "close": "إغلاق"
+    },
+    "draftOnlySheet": {
+      "title": "حفظ الطلب كمسودة؟",
+      "noteTitle": "ملاحظة",
+      "lead1": "لا يمكنك تقديم هذا الطلب حتى يُعيَّن لك رئيس قسم مباشر.",
+      "lead2": "احفظه كمسودة الآن للاحتفاظ بتقدمك.",
+      "backToReview": "العودة للمراجعة",
+      "saveAsDraft": "حفظ كمسودة",
+      "close": "إغلاق"
+    },
+    "cancelSheet": {
+      "title": "إلغاء الطلب؟",
+      "lead": "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟",
+      "backToReview": "العودة للمراجعة",
+      "confirm": "نعم، إلغاء الطلب",
+      "close": "إغلاق"
+    },
+    "householdResult": {
+      "found": "تم العثور على الأسرة. راجع التفاصيل قبل المتابعة.",
+      "detailsCardTitle": "تفاصيل الأسرة",
+      "activeRequestsWarning": "تحذير: توجد طلبات شهادة تزام نشطة أخرى لهذه الأسرة (مسموح حاليًا):",
+      "headOfHousehold": "رب الأسرة",
+      "sspBenefit": "رقم SSP / معرّف الاستحقاق",
+      "monthlyBenefit": "معاش الدعم الشهري",
+      "openCocNotOpen": "لا توجد شهادة التزام مفتوحة",
+      "memberCount": "عدد أفراد الأسرة",
+      "membersCount": "{count} أفراد",
+      "openCocStatus": "حالة شهادة التزام المفتوحة",
+      "colName": "الاسم",
+      "colEid": "الهوية الإماراتية",
+      "colRelation": "صلة القرابة",
+      "colAge": "العمر",
+      "familyMembersTitle": "أفراد الأسرة",
+      "relationshipWife": "زوجة",
+      "relationshipHusband": "زوج"
+    },
+    "actions": {
+      "cancel": "إلغاء",
+      "cancelRequest": "إلغاء الطلب",
+      "previous": "السابق",
+      "saveAsDraft": "حفظ كمسودة",
+      "submitRequest": "تقديم الطلب"
+    },
+    "hohChangeReasons": {
+      "CONVICTED": "محكوم عليه",
+      "DECEASED": "متوفى",
+      "HOH_RELEASED": "إخلاء سبيل رب الأسرة",
+      "OTHER": "أخرى"
+    },
+    "step3Review": {
+      "employmentTitle": "تفاصيل العمل والبنك",
+      "requestedChangeTitle": "التغيير المطلوب",
+      "refresh": "تحديث",
+      "employmentStatus": "حالة العمل",
+      "jobTitle": "المسمى الوظيفي",
+      "employerName": "اسم الجهة",
+      "totalMonthlySalary": "إجمالي الراتب الشهري",
+      "iban": "الآيبان",
+      "employmentDemoStatus": "موظف",
+      "employmentDemoJob": "مدير مشروع",
+      "employmentDemoEmployer": "ABC Tech Inc.",
+      "employmentDemoSalary": "6,890.00 درهم",
+      "employmentDemoIban": "AE 1234 5678 9012",
+      "requestType": "نوع الطلب",
+      "source": "المصدر",
+      "sourceManual": "يدوي - مدير الحالة",
+      "numberOfChanges": "عدد التغييرات",
+      "download": "تنزيل",
+      "downloadPending": "سيتوفر تنزيل الملف بعد حفظ المرفقات على الخادم"
+    },
+    "empowermentOptions": {
+      "sector": {
+        "SELF_EMPLOYED": "عمل حر",
+        "PRIVATE_SECTOR": "القطاع الخاص",
+        "GOVERNMENT_SECTOR": "القطاع الحكومي",
+        "SEMI_GOVERNMENT": "شبه حكومي",
+        "MILITARY": "القوات المسلحة",
+        "POLICE": "الشرطة"
+      },
+      "jobType": {
+        "FEDERAL_GOVERNMENT": "جهة حكومية اتحادية",
+        "AD_POLICE_COMMAND": "القيادة العامة لشرطة أبوظبي",
+        "NO_INCOME": "لا دخل",
+        "PRIVATE_OTHER_EMIRATE": "قطاع خاص - إمارة أخرى",
+        "GOVERNMENT_AD": "جهة حكومية - أبوظبي",
+        "PRIVATE_AD": "قطاع خاص - أبوظبي",
+        "OTHER_SOURCES": "مصادر أخرى"
+      },
+      "housing": {
+        "STAY_IN_FAMILY_HOME": "يعتزم البقاء في منزل الأسرة",
+        "LEFT_FAMILY_HOME": "غادر منزل الأسرة",
+        "PLANS_LEAVE_FAMILY_HOME": "يعتزم السكن خارج منزل الأسرة قريبًا"
+      }
+    },
+    "step2Change": {
+      "changeNumber": "التغيير {n}",
+      "changeTypeLabel": "نوع التغيير",
+      "changeTypePlaceholder": "اختر نوع الطلب",
+      "hohReasonLabel": "سبب تغيير رب الأسرة",
+      "newHohSelectLabel": "رب الأسرة الجديد",
+      "selectReason": "اختر السبب",
+      "selectNewHoh": "اختر رب الأسرة الجديد",
+      "beneficiaryLabel": "المستفيد",
+      "selectBeneficiary": "اختر المستفيد",
+      "incomeJustificationLabel": "مبرر هذا التغيير",
+      "incomeJustificationPlaceholder": "لماذا هذا التغيير مطلوب، وأي تفاصيل تساعد رئيس قسم الطلبات على اتخاذ القرار.",
+      "incomeNotesPlaceholder": "أدخل تعليقًا",
+      "empowermentDetailsTitle": "تفاصيل التمكين (اختياري)",
+      "empowermentEmployerLabel": "جهة العمل",
+      "empowermentEmployerPlaceholder": "أدخل اسم جهة العمل",
+      "empowermentSectorLabel": "القطاع",
+      "empowermentSectorPlaceholder": "اختر القطاع",
+      "empowermentJobTypeLabel": "نوع الوظيفة",
+      "empowermentJobTypePlaceholder": "اختر نوع الوظيفة",
+      "empowermentJobTitleLabel": "المسمى الوظيفي",
+      "empowermentJobTitlePlaceholder": "أدخل المسمى الوظيفي",
+      "empowermentSalaryLabel": "الراتب الشهري (درهم)",
+      "empowermentSalaryPlaceholder": "0",
+      "empowermentWorkDateLabel": "تاريخ العمل",
+      "empowermentWorkDatePlaceholder": "يوم/شهر/سنة",
+      "empowermentHousingLabel": "وضع السكن",
+      "empowermentHousingPlaceholder": "اختر وضع السكن",
+      "currentHohTitle": "رب الأسرة الحالي",
+      "newHohTitle": "رب الأسرة الجديد",
+      "newHohNamePlaceholder": "الاسم",
+      "justificationLabel": "المبرر",
+      "justificationPlaceholder": "أدخل مبرر هذا التغيير",
+      "notesLabel": "ملاحظات (اختياري)",
+      "notesPlaceholder": "أضف ملاحظات اختيارية",
+      "attachmentsLabel": "مرفقات (اختياري)",
+      "uploadLead": "اسحب ملفك لبدء الرفع",
+      "uploadHint": "(JPEG أو JPG أو PDF، الحد الأقصى 5 ميجابايت)",
+      "uploadFormatError": "يُسمح فقط بملفات JPEG أو JPG أو PDF.",
+      "uploadSizeError": "يجب ألا يتجاوز حجم كل ملف 5 ميجابايت.",
+      "duplicateReplaceHoh": "يوجد بالفعل تغيير استبدال رب أسرة لنفس رب الأسرة الجديد. يُسمح بتغيير واحد فقط لكل رب أسرة جديد.",
+      "onlyOneReplaceHoh": "يُسمح بتغيير استبدال رب أسرة واحد فقط في الطلب. أضف أنواع تغيير أخرى في التغييرات الإضافية.",
+      "duplicateChangeType": "يتضمن هذا الطلب بالفعل تغييرًا من نوع «{type}». يُسمح بكل نوع تغيير مرة واحدة فقط.",
+      "editChange": "تعديل التغيير",
+      "saveChange": "حفظ",
+      "removeChange": "إزالة التغيير",
+      "removeAttachment": "إزالة الملف",
+      "uploadComplete": "100%",
+      "uploadOr": "أو",
+      "browseFiles": "استعراض الملفات",
+      "addAnotherChange": "إضافة تغيير آخر",
+      "genericHint": "حقول هذا النوع من التغيير ستتوفر قريبًا.",
+      "roleLabel": "الدور",
+      "relationLabel": "صلة القرابة",
+      "hohRoleValue": "رب الأسرة",
+      "nationalityLabel": "الجنسية",
+      "nationalityUae": "الإمارات العربية المتحدة",
+      "genderLabel": "الجنس",
+      "genderMale": "ذكر",
+      "genderFemale": "أنثى",
+      "relationshipWife": "زوجة",
+      "relationshipHusband": "زوج",
+      "emptyValue": "—",
+      "characters": "الأحرف"
+    },
+    "openCocHold": {
+      "title": "لا يمكن بدء طلب شهادة التزام جديد",
+      "lead": "لدى هذه الأسرة شهادة التزام مفتوحة يجب إغلاقها أولاً.",
+      "ssp": "رقم SSP",
+      "hoh": "رب الأسرة",
+      "cocNumber": "رقم شهادة التزام المفتوحة",
+      "holdReason": "سبب التعليق",
+      "note": "بعد إغلاق شهادة التزام المفتوحة يمكنك العودة وتقديم طلب جديد.",
+      "backToList": "العودة إلى قائمة الطلبات"
+    }
+  },
+  "openCocHoldStatus": {
+    "PENDING_HOME_VISIT": "بانتظار الزيارة المنزلية",
+    "PENDING_WEALTH_SCREENING": "بانتظار فحص الملاءة",
+    "RMI": "مراجعة RMI",
+    "UNDER_QC_APPROVAL": "قيد اعتماد مراقبة الجودة",
+    "UNDER_REVIEW": "قيد المراجعة",
+    "WAITING_REVIEW": "بانتظار المراجعة",
+    "ON_HOLD": "معلق"
+  },
+  "openCocDetail": {
+    "breadcrumb": "تغيير الظروف المفتوح",
+    "pageSubtitle": "راجع تغيير الظروف المفتوح للأسرة وطلبات شهادة الالتزام المرتبطة به.",
+    "summaryAria": "ملخص تغيير الظروف المفتوح",
+    "applicantName": "اسم مقدم الطلب",
+    "applicationNumber": "رقم الطلب",
+    "totalMembers": "إجمالي الأفراد",
+    "notEligible": "غير مؤهل",
+    "supportAmount": "مبلغ الدعم",
+    "createdForReasons": "تم إنشاء تغيير الظروف للأسباب التالية:",
+    "reasonFallback": "تغيير في الظروف",
+    "comments": "التعليقات:",
+    "submittedBy": "مقدم الطلب:",
+    "channel": {
+      "caseManager": "مدير الحالة عبر البوابة",
+      "portalUser": "مستخدم البوابة",
+      "system": "النظام"
+    },
+    "linkedTitle": "طلبات شهادة الالتزام المرتبطة",
+    "newBadge": "جديد",
+    "noLinked": "لا توجد طلبات مرتبطة حتى الآن.",
+    "colRequest": "طلب شهادة الالتزام",
+    "colChangeTypes": "أنواع التغيير",
+    "colApprovedBy": "اعتمد من رئيس قسم الطلبات",
+    "colHowLinked": "طريقة الربط",
+    "how": {
+      "mergedDuringQc": "دُمج أثناء مراقبة الجودة (المستوى 1)",
+      "sourceRequest": "الطلب المصدر لهذا التغيير"
+    },
+    "infoChip": {
+      "newInformation": "معلومات جديدة",
+      "source": "مصدر"
+    },
+    "requestProcess": "مسار الطلب",
+    "cocType": "نوع تغيير الظروف",
+    "status": "الحالة",
+    "underQc": "قيد الجودة",
+    "process": {
+      "cocFromAssessor": "تغيير ظروف من المقيّم",
+      "cocRegular": "تغيير ظروف اعتيادي"
+    },
+    "waitingTitle": "طلب بانتظار القرار",
+    "householdTitle": "أفراد الأسرة",
+    "householdSubtitle": "الأفراد المسجلون على الأسرة المرتبطة بهذا التغيير المفتوح.",
+    "colMember": "العضو",
+    "colEid": "رقم الهوية",
+    "colRelationship": "صلة القرابة",
+    "colRole": "الدور",
+    "headOfHousehold": "رب الأسرة",
+    "member": "فرد",
+    "hint": "عد إلى <link>قائمة الطلبات</link> بعد مراجعة تغيير الظروف المفتوح.",
+    "notFoundTitle": "تغيير الظروف غير موجود",
+    "notFoundSubtitle": "تعذر تحميل مرجع تغيير الظروف هذا.",
+    "notFoundBody": "تحقق من رقم تغيير الظروف أو عد إلى قائمة الطلبات.",
+    "review": {
+      "awaitingDecision": "الطلب بانتظار القرار.",
+      "awaitingStage": "اعتماد رئيس قسم شؤون المستفيدين.",
+      "assignedSince": "مُسند منذ",
+      "applicationProcess": "مسار الطلب",
+      "newApplication": "طلب جديد",
+      "applicationStatus": "حالة الطلب",
+      "underQc": "قيد الجودة",
+      "submissionChannel": "قناة التقديم",
+      "bankStatementNote": "كشف الحساب البنكي غير مطلوب لإعادة التقييم",
+      "caseType": "نوع حالة الطلب",
+      "requestForCoc": "طلب تغيير الظروف",
+      "caseTypeAutoDetected": "تم اكتشاف نوع الحالة تلقائياً وتعيينه بواسطة النظام.",
+      "learnWhy": "اعرف السبب؟",
+      "changeCaseType": "تغيير نوع الحالة",
+      "contractStatus": "حالة العقد",
+      "contractSigned": "تم توقيع العقد",
+      "contractSignedEmiratesId": "تم توقيع العقد باستخدام الهوية الإماراتية: نعم",
+      "viewContract": "عرض العقد",
+      "manageContract": "إدارة العقد",
+      "declarationStatus": "حالة الإقرارات",
+      "declarationsSigned": "تم توقيع الإقرارات",
+      "declSignedCount": "٩/٩ إقرارات موقعة",
+      "declRepresentativeCount": "٤/٩ موقعة من الممثل",
+      "declPendingCount": "٠/٩ توقيعات معلّقة",
+      "declExcludedCount": "٢/١١ أفراد مستثنون",
+      "manageDeclarations": "إدارة الإقرارات",
+      "wealthTestStatus": "حالة اختبار الثروة",
+      "wealthNotRequired": "غير مطلوب",
+      "totalStocks": "إجمالي الأسهم: ٠",
+      "totalStockMarketValue": "إجمالي القيمة السوقية للأسهم: ٠",
+      "noActiveWealthTests": "لا توجد اختبارات ثروة نشطة",
+      "wealthManageHint": "يمكن إدارة حالة اختبار الثروة فقط عند إغلاق الطلب.",
+      "siteVisitResults": "نتائج الزيارة الميدانية",
+      "notRequired": "غير مطلوب",
+      "viewPastVisits": "عرض الزيارات السابقة",
+      "scheduledVisitDate": "تاريخ الزيارة المجدولة",
+      "lastVisitDate": "تاريخ آخر زيارة",
+      "sectionNav": "أقسام الطلب",
+      "navSummary": "الملخص",
+      "navMembers": "الأفراد وجهات الاتصال",
+      "navAddress": "عنوان الأسرة",
+      "navIncome": "التحقق من الدخل",
+      "navWealth": "ثروة الأسرة",
+      "navEligibility": "تقييمات الأهلية",
+      "navDocuments": "المستندات الداعمة",
+      "navEnforcement": "حالات الإنفاذ",
+      "quickLinks": "روابط سريعة",
+      "quickLinksEventLogs": "سجل الأحداث",
+      "quickLinksPreviousBenefits": "طلبات المنفعة السابقة",
+      "documentsTitle": "المستندات",
+      "uploadDocument": "رفع مستند",
+      "latestVersion": "أحدث نسخة",
+      "viewDoc": "عرض المستند",
+      "downloadDoc": "تنزيل المستند",
+      "refreshDoc": "تحديث المستند",
+      "docWaterBill": "فاتورة المياه والكهرباء",
+      "docSalary": "شهادة الراتب",
+      "docFamilyConsent": "موافقة الأسرة",
+      "docProofHoh": "إثبات رب الأسرة",
+      "docWealthDeclaration": "إقرار الثروة",
+      "docBankStatement": "كشف حساب بنكي",
+      "sectionPlaceholder": "سيتاح هذا القسم في إصدار لاحق."
+    }
+  },
+  "rcocOutcome": {
+    "requestReviewBreadcrumb": "مراجعة الطلب",
+    "householdLoadFailed": "تعذّر تحميل بيانات الأسرة لهذا الطلب.",
+    "backToList": "العودة إلى القائمة",
+    "editAndResubmit": "تعديل وإعادة الإرسال",
+    "pendingBaSh": {
+      "pageSubtitle": "قدّم وتتبع وأدر طلبات تغيير الظروف للأسرة.",
+      "statusChip": "بانتظار موافقة رئيس قسم شؤون المستفيدين",
+      "matrixBanner": "هذا الطلب بانتظار موافقة رئيس قسم شؤون المستفيدين ({name}) وفق مصفوفة الإبلاغ.",
+      "matrixBannerRich": "هذا الطلب بانتظار موافقة رئيس قسم شؤون المستفيدين (<emphasis>{name}</emphasis> ) وفق مصفوفة الإبلاغ.",
+      "matrixBannerRichWithGo": "هذا الطلب بانتظار موافقة رئيس قسم شؤون المستفيدين (<emphasis>{name}</emphasis>) وفق مصفوفة الإبلاغ. <goToDecision>الانتقال إلى القرار</goToDecision>",
+      "matrixBannerNoName": "هذا الطلب بانتظار موافقة رئيس قسم شؤون المستفيدين وفق مصفوفة الإبلاغ.",
+      "matrixBannerNoNameWithGo": "هذا الطلب بانتظار موافقة رئيس قسم شؤون المستفيدين وفق مصفوفة الإبلاغ. <goToDecision>الانتقال إلى القرار</goToDecision>",
+      "goToDecision": "الانتقال إلى القرار",
+      "heroTitle": "بانتظار موافقة رئيس قسم شؤون المستفيدين",
+      "heroLead": "سيصلك إشعار عند اتخاذ القرار. لا يلزم أي إجراء منك الآن."
+    },
+    "commentSheet": {
+      "singleTitle": "التعليقات",
+      "allTitle": "عرض كل التعليقات",
+      "subtitle": "الملاحظات والأسباب المسجلة أثناء مراجعة الطلب.",
+      "action": "الإجراء",
+      "by": "بواسطة",
+      "role": "الدور",
+      "dateTime": "التاريخ والوقت",
+      "comment": "التعليق",
+      "copyText": "نسخ النص",
+      "noComment": "لم يُسجّل تعليق لهذا الإجراء.",
+      "allEmpty": "لم تُسجّل تعليقات على هذا الطلب بعد.",
+      "close": "إغلاق"
+    },
+    "approvalTrail": {
+      "sectionTitle": "سجل الموافقات",
+      "viewAllComments": "عرض كل التعليقات",
+      "view": "عرض",
+      "columns": {
+        "action": "الإجراء",
+        "by": "بواسطة",
+        "role": "الدور",
+        "dateTime": "التاريخ والوقت",
+        "comment": "التعليق"
+      },
+      "roles": {
+        "caseManager": "مدير الحالة",
+        "baSectionHead": "رئيس قسم شؤون المستفيدين",
+        "baDirector": "مدير شؤون المستفيدين",
+        "apSectionHead": "رئيس قسم الطلبات",
+        "system": "النظام"
+      },
+      "actions": {
+        "created": "تم إنشاء طلب شهادة الالتزام",
+        "draftSaved": "تم حفظ الطلب كمسودة",
+        "submitted": "تم تقديم طلب شهادة الالتزام",
+        "resubmitted": "تم إعادة تقديم طلب شهادة الالتزام",
+        "baApproved": "موافقة رئيس قسم شؤون المستفيدين",
+        "returned": "أُعيد إلى مدير الحالة للتعديل",
+        "baRejected": "رفض من شؤون المستفيدين",
+        "baReassigned": "إعادة تعيين إلى رئيس قسم آخر",
+        "forwardedAp": "تحويل إلى الطلبات",
+        "heldOpenCoc": "بانتظار شهادة الالتزام المفتوحة",
+        "holdReleased": "رفع تعليق شهادة الالتزام المفتوحة",
+        "apPicked": "اختيار من رئيس قسم الطلبات",
+        "apReleased": "إعادة إلى قائمة الطلبات",
+        "apForceReleased": "إفراج إجباري من مشرف الطلبات",
+        "apApproved": "موافقة الطلبات",
+        "apRejected": "رفض الطلبات",
+        "mergedOpenCoc": "مدمج في شهادة الالتزام المفتوحة",
+        "cocCreated": "تم إنشاء شهادة الالتزام",
+        "draftCancelled": "إلغاء المسودة",
+        "generic": "تحديث الطلب"
+      }
+    },
+    "returned": {
+      "pageSubtitle": "أعاد رئيس القسم الطلب لإجراء تعديلات.",
+      "statusChip": "أُعيد الطلب للتعديل",
+      "alertTitle": "أُعيد طلب شهادة الالتزام للتعديل",
+      "alertLead": "طلب رئيس قسمك تحديثات على طلب شهادة الالتزام. راجع التعليق أدناه وحدّث التفاصيل ثم أعد الإرسال.",
+      "heroTitle": "أُعيد إلى مدير الحالة للتعديل",
+      "heroLead": "راجع الملاحظات أدناه وحدّث الطلب ثم أعد الإرسال عند الجاهزية."
+    },
+    "rejected": {
+      "pageSubtitle": "تم رفض طلب شهادة الالتزام.",
+      "statusChip": "طلب مرفوض",
+      "alertTitle": "طلب شهادة الالتزام مرفوض",
+      "alertLeadFallback": "راجع تعليقات القرار في سجل الموافقات أدناه.",
+      "heroTitle": "طلب شهادة الالتزام مرفوض",
+      "heroLead": "راجع تعليقات القرار أدناه."
+    },
+    "waitingOpenCoc": {
+      "pageSubtitle": "الطلب معلّق حتى لا تكون شهادة الالتزام المفتوحة للأسرة في حالة حظر.",
+      "statusChip": "بانتظار شهادة الالتزام المفتوحة",
+      "alertTitle": "بانتظار شهادة الالتزام المفتوحة",
+      "alertLeadWithStatus": "لدى الأسرة شهادة التزام مفتوحة ({statusLine}). يستأنف هذا الطلب تلقائيًا عندما لا تكون الشهادة في انتظار زيارة منزلية أو فحص ملاءة أو RMI.",
+      "alertLeadLoading": "جارٍ تحميل تفاصيل شهادة الالتزام المفتوحة للأسرة…",
+      "openCocBadge": "بانتظار شهادة الالتزام المفتوحة",
+      "heroTitle": "بانتظار شهادة الالتزام",
+      "heroLead": "يُعلّق الطلب حتى تكتمل خطوات الشهادة المفتوحة الحظرية، ثم يُحال إلى الطلبات أو يُكمّل إنشاء الشهادة إن وُجدت موافقة مسبقة."
+    },
+    "mergedOpenCoc": {
+      "pageSubtitle": "تم دمج الطلب في مسار شهادة الالتزام المفتوحة للأسرة.",
+      "statusChip": "مدمج في شهادة الالتزام المفتوحة",
+      "listStatus": "مدمج في شهادة الالتزام المفتوحة",
+      "alertTitle": "تم دمج طلب شهادة الالتزام في الشهادة المفتوحة",
+      "alertLead": "كانت لدى الأسرة شهادة التزام مفتوحة بحالة غير حظرية (مثل تحت مراقبة الجودة أو قيد المراجعة)، لذلك لم تُنشأ شهادة جديدة. تابع التقدم عبر مرجع الشهادة المفتوحة.",
+      "underQcBadge": "تحت مراقبة الجودة",
+      "openCocCta": "فتح شهادة الالتزام",
+      "heroTitle": "مدمج في شهادة الالتزام المفتوحة",
+      "heroLead": "تابع التقدم عبر مرجع شهادة الالتزام المفتوحة في سجل الأسرة."
+    },
+    "cocUnderQc": {
+      "pageSubtitle": "فريق الطلبات يراجع هذا الطلب (شهادة الالتزام تحت مراقبة الجودة).",
+      "statusChip": "شهادة الالتزام تحت مراقبة الجودة",
+      "alertTitle": "بانتظار موافقة رئيس قسم الطلبات",
+      "alertLead": "طلبك لدى فريق الطلبات لمراجعات الجودة والموافقة.",
+      "heroTitle": "شهادة الالتزام تحت مراقبة الجودة",
+      "heroLead": "طلبك لدى فريق الطلبات لمراجعات الجودة والموافقة."
+    },
+    "cocCreated": {
+      "pageSubtitle": "تم إنشاء شهادة الالتزام.",
+      "statusChip": "تم إنشاء شهادة الالتزام",
+      "heroTitle": "تم إنشاء شهادة الالتزام بنجاح",
+      "heroLead": "اكتمل طلب تغيير الظروف. الشهادة المرتبطة متاحة في سجل الأسرة."
+    },
+    "comments": {
+      "sectionTitle": "تعليقات القرار",
+      "collapse": "عرض تعليقات أقل",
+      "expand": "عرض كل التعليقات ({count})",
+      "unknownActor": "المراجع"
+    }
+  },
+  "decisions": {
+    "approve": "موافقة",
+    "sendBack": "إعادة",
+    "reject": "رفض",
+    "reassign": "إعادة إسناد",
+    "assignToMe": "إسناد إلي",
+    "release": "إعادة إلى المجموعة",
+    "forceRelease": "إعادة إسناد إلزامية",
+    "commentRequired": "التعليق مطلوب",
+    "baSh": {
+      "title": "قرارك",
+      "hint": "التعليق مطلوب عند الرفض أو الإعادة.",
+      "approve": {
+        "label": "الموافقة على الطلب",
+        "description": "التحويل إلى الطلبات (أو التعليق إذا وُجد تغيير ظروف مفتوح)."
+      },
+      "reject": {
+        "label": "رفض الطلب",
+        "description": "الرفض وإغلاق الطلب نهائياً"
+      },
+      "return": {
+        "label": "طلب تعديلات",
+        "description": "إعادة الطلب إلى مدير الحالة للتحديث"
+      },
+      "commentLabel": "تعليق رئيس القسم",
+      "commentPlaceholder": "أضف أي تفاصيل يجب أن يعرفها مدير الحالة.",
+      "characters": "الحروف {count} / {max}",
+      "submitApprove": "الموافقة على الطلب",
+      "submitReject": "رفض الطلب",
+      "submitReturn": "إعادة إلى مدير الحالة",
+      "confirmDecision": "تأكيد القرار",
+      "submitError": "تعذر حفظ القرار. حاول مرة أخرى."
+    },
+    "apSh": {
+      "title": "قرارك",
+      "hint": "التعليق مطلوب عند رفض الطلب.",
+      "approve": {
+        "label": "الموافقة على الطلب",
+        "description": "إنشاء شهادة التزام جديدة، أو الدمج في الشهادة المفتوحة للأسرة عندما لا تكون حالة الشهادة حظرية."
+      },
+      "reject": {
+        "label": "رفض الطلب",
+        "description": "الرفض وإغلاق الطلب نهائياً"
+      },
+      "commentLabel": "تعليق رئيس قسم الطلبات",
+      "commentPlaceholder": "أضف أي تفاصيل يجب أن يعرفها مدير الحالة.",
+      "characters": "الحروف {count} / {max}",
+      "confirmDecision": "تأكيد القرار",
+      "assignToMe": "إسناد إليّ",
+      "release": "إعادة إلى قائمة الانتظار",
+      "forceRelease": "إفراج إجباري",
+      "forceReleaseTitle": "إفراج إجباري عن الإسناد",
+      "forceReleaseHint": "أدخل سبباً لإعادة الطلب إلى قائمة انتظار الطلبات.",
+      "commentRequired": "التعليق مطلوب",
+      "submitError": "تعذر حفظ القرار. حاول مرة أخرى.",
+      "pickError": "تعذر إسناد هذا الطلب. حاول مرة أخرى.",
+      "releaseError": "تعذر إفراج هذا الطلب. حاول مرة أخرى."
+    }
+  },
+  "banners": {
+    "unassigned": "هذا الطلب غير مُسند في قائمة انتظار الطلبات.",
+    "assignedYou": "هذا الطلب مُسند إليك.",
+    "peerLocked": "قام زميل آخر بأخذ هذا الطلب.",
+    "holdWarning": "لدى هذه الأسرة شهادة التزام مفتوحة قيد التعليق."
+  },
+  "unauthorized": {
+    "title": "تم رفض الوصول",
+    "description": "الدور المحدد غير مسموح له بالدخول إلى بوابة طلب شهادة الالتزام."
+  }
+}

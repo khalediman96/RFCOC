@@ -1,0 +1,741 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "saveDraft": "Save draft",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "search": "Search",
+    "all": "All",
+    "back": "Back",
+    "continue": "Continue",
+    "logout": "Log out",
+    "language": "Language",
+    "notifications": "Notifications",
+    "noSectionHeadBanner": "You have no direct Section Head in the reporting matrix, so the Request for CoC cannot be submitted. Save it as a draft and ask Beneficiary Affairs to update the matrix."
+  },
+  "gateway": {
+    "title": "Request for CoC (RCOC)",
+    "baSector": "Beneficiary Affairs (BA)",
+    "apSector": "Applications",
+    "enterPortal": "Enter portal",
+    "flow": {
+      "title": "End-to-end flow",
+      "subtitle": "Follow the path from Case Manager submission through Applications outcome.",
+      "back": "Back",
+      "next": "Next",
+      "done": "Done",
+      "complete": "Request closed — CoC created, merged into an open CoC, or rejected.",
+      "steps": {
+        "cm": {
+          "title": "Case Manager",
+          "short": "Draft & submit",
+          "body": "Case Managers search a household, prepare the RCOC, and submit to their BA Section Head."
+        },
+        "baHead": {
+          "title": "BA Section Head",
+          "short": "Review & decide",
+          "body": "The Section Head approves (forward or open-CoC hold), sends back for changes, or rejects with a comment."
+        },
+        "openCoc": {
+          "title": "Open CoC check",
+          "short": "Hold or continue",
+          "body": "If an open CoC exists, the request waits; otherwise it moves to the Applications group queue."
+        },
+        "applications": {
+          "title": "Applications",
+          "short": "Pick & decide",
+          "body": "Application Section Head picks from the group queue, then approves or rejects the request."
+        },
+        "outcome": {
+          "title": "Outcome",
+          "short": "CoC or reject",
+          "body": "Approval creates a CoC or merges into an open CoC; rejection closes the request with a trail comment."
+        }
+      }
+    }
+  },
+  "status": {
+    "IN_PREPARATION": "In preparation",
+    "PENDING_BA_SECTION_HEAD": "Pending BA Section Head approval",
+    "RETURNED_TO_CM": "Returned to the Case Manager for changes",
+    "WAITING_FOR_OPEN_COC": "Waiting for the open CoC",
+    "PENDING_AP_SECTION_HEAD": "Pending Application Section Head approval",
+    "MERGED_INTO_OPEN_COC": "Merged into the open CoC",
+    "COC_CREATED": "CoC created",
+    "REJECTED_BY_BA": "Rejected by the BA Section Head",
+    "REJECTED_BY_AP": "Rejected by the Application Section Head"
+  },
+  "requestTypes": {
+    "REPLACE_HOH": "Replace the Head of Household",
+    "ADDITIONAL_INCOME": "Additional household income identified during discussions with the beneficiary",
+    "INCORRECT_DETAILS": "Incorrect household details found",
+    "OTHER": "Other reasons",
+    "EMPOWERED": "A family member was empowered"
+  },
+  "portal": {
+    "portalName": "Beneficiary Affairs Portal",
+    "tammReference": "TAMM",
+    "navRequests": "Requests for CoC",
+    "navNewRequest": "New request",
+    "footer": "Abu Dhabi Social Support Authority — RCOC",
+    "footerCopyright": "All rights reserved to Abu Dhabi Social Support Authority © {year}",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "languageToggle": "Language",
+    "themeToggle": "Theme",
+    "breadcrumbHome": "Home",
+    "portalTabs": {
+      "socialSupport": "Social Support",
+      "familyGrowth": "Family Growth",
+      "legalCases": "Legal Cases",
+      "beneficiaryAffairs": "Beneficiary Affairs",
+      "debtRecovery": "Debt Recovery",
+      "followUp": "Follow-Up Requests"
+    },
+    "subNav": {
+      "socialCases": "Social Cases",
+      "employmentVerification": "Employment Verification",
+      "requestsForCoc": "Requests For COC"
+    }
+  },
+  "ba": {
+    "requestsTitle": "Requests for CoC",
+    "cmSubtitle": "Case Manager view — requests you created across all BA status tabs",
+    "baSubtitle": "Beneficiary Affairs requests per your role",
+    "newRequest": "New request",
+    "reportingMatrix": "Reporting matrix",
+    "filtersTitle": "Search requests",
+    "searchLabel": "Search",
+    "filtersPlaceholder": "Search by request number, SSP number, or any family member Emirates ID",
+    "totalRequests": "Total requests",
+    "listEmpty": {
+      "title": "No requests found",
+      "filteredHint": "Try adjusting your filters or search criteria.",
+      "unfilteredHint": "You do not have any requests in this view yet."
+    },
+    "list": {
+      "requestId": "Request ID",
+      "headOfHousehold": "Head of Household",
+      "typeAndReason": "Type and reason",
+      "createdOn": "Created on",
+      "assignedBaSh": "Assigned BA Section Head",
+      "assignedApSh": "Assigned App Section Head",
+      "currentStatus": "Current status",
+      "unassigned": "—"
+    },
+    "baSh": {
+      "breadcrumb": "Request For COC",
+      "pageTitle": "Request For COC",
+      "pageSubtitle": "Submit, track, and manage household Change of Circumstances (CoC) requests.",
+      "segments": {
+        "my": "My Requests",
+        "team": "Team Requests",
+        "other": "Other Section Head Requests"
+      },
+      "filterTitle": {
+        "my": "Filter my requests",
+        "team": "Filter team requests",
+        "other": "Filter other section head requests"
+      }
+    },
+    "cm": {
+      "breadcrumb": "Request For COC",
+      "pageTitle": "Request For COC",
+      "pageSubtitle": "Submit, track, and manage Household Change of Circumstances (COC) requests.",
+      "filterTitle": "Filter Requests",
+      "extractExcel": "Extract Excel",
+      "searchApplications": "Search Applications",
+      "searchPlaceholder": "Search requests by request number, applicant name, Emirates ID, or mobile number",
+      "statusLabel": "Status",
+      "selectStatus": "Select Status",
+      "moreFilters": "More Filters",
+      "advancedFilters": {
+        "title": "Advanced filters",
+        "subtitle": "Refine the list with additional criteria.",
+        "requestType": "Request type",
+        "requestStatus": "Request status",
+        "cocStatus": "COC status",
+        "createdBy": "Created by",
+        "assignedTo": "Assigned to",
+        "dueDate": "Due date",
+        "from": "From",
+        "to": "To",
+        "datePlaceholder": "(DD/MM/YYYY)",
+        "dueFrom": "Due date from",
+        "dueTo": "Due date to",
+        "any": "Any",
+        "clear": "Clear",
+        "apply": "Apply",
+        "createdByOptions": {
+          "me": "Me",
+          "caseManager2": "Case Manager 2",
+          "system": "System"
+        },
+        "assignedToOptions": {
+          "caseManager": "Case Manager",
+          "baSectionHead": "Beneficiary Affairs Section Head",
+          "apSectionHead": "Application Section Head"
+        }
+      },
+      "newRequestCta": "New Request For COC",
+      "paginationRange": "{start} to {end} of {total} records",
+      "buckets": {
+        "all": "All",
+        "drafts_returned": "Drafts & Returned",
+        "in_progress": "In progress",
+        "closed": "Closed"
+      }
+    }
+  },
+  "ap": {
+    "breadcrumb": "Applications",
+    "pageTitle": "Applications queue",
+    "pageSubtitle": "Review Requests for CoC forwarded to Applications, pick items from the group queue, and approve or reject.",
+    "filterTitle": "Filter Applications requests",
+    "queueTitle": "Applications queue",
+    "groupAll": "All",
+    "groupUnassigned": "Unassigned",
+    "groupMine": "My requests",
+    "groups": {
+      "all": "All",
+      "unassigned": "Unassigned",
+      "mine": "Assigned to me"
+    }
+  },
+  "wizard": {
+    "step1": "Household details",
+    "step2": "Requested changes",
+    "step3": "Review and submit",
+    "newRequest": {
+      "pageTitle": "New Request For COC",
+      "subtitle": "Start a new Request for COC by locating the household and completing the required details.",
+      "lookupTitle": "Household details",
+      "lookupHint": "Search by SSP number or Head of Household Emirates ID.",
+      "lookupPlaceholder": "Enter SSP Number or Head of Household Emirates ID",
+      "lookupSearching": "Searching household…",
+      "notFound": "Household not found",
+      "applicationRejected": "This household application was rejected. A new Request for COC cannot be started.",
+      "hasOpenRcoc": "Warning: There are other active Requests for COC for this household: {number}",
+      "requestTypeLabel": "Request type",
+      "justificationLabel": "Justification",
+      "justificationPlaceholder": "Describe the change of circumstances",
+      "submitFailed": "Submit failed",
+      "saveDraftFailed": "Could not save draft",
+      "cancelFailed": "Could not cancel the request",
+      "loadDraft": "Loading saved draft…",
+      "loadDraftFailed": "Could not open this draft"
+    },
+    "draftSaved": {
+      "label": "Draft Saved:"
+    },
+    "cancelSheet": {
+      "title": "Cancel Request?",
+      "lead": "Are you sure you want to Cancel this request?",
+      "backToReview": "Back to review",
+      "confirm": "Yes, Cancel request",
+      "close": "Close"
+    },
+    "removeChangeSheet": {
+      "title": "Remove Requested Change?",
+      "lead": "Are you sure you want to Remove this Change?",
+      "close": "Close",
+      "confirm": "Yes, remove"
+    },
+    "submitSheet": {
+      "title": "Submit Request?",
+      "lead1": "Assigned automatically to your direct Section Head with a notification.",
+      "lead2": "You can only edit it after submission if it is returned.",
+      "backToReview": "Back to review",
+      "confirm": "Confirm & submit",
+      "close": "Close"
+    },
+    "draftOnlySheet": {
+      "title": "Save request as draft?",
+      "noteTitle": "Note",
+      "lead1": "You cannot submit this request until a direct Section Head is assigned to you.",
+      "lead2": "Save it as a draft now to keep your progress.",
+      "backToReview": "Back to review",
+      "saveAsDraft": "Save as draft",
+      "close": "Close"
+    },
+    "householdResult": {
+      "found": "Household found. Check the details before you continue.",
+      "detailsCardTitle": "Household Details",
+      "activeRequestsWarning": "Warning: There are other active Requests for CoC for this household (allowed for now):",
+      "headOfHousehold": "Head of Household",
+      "sspBenefit": "SSP Number / Benefit ID",
+      "monthlyBenefit": "Monthly Support Benefit",
+      "openCocNotOpen": "No open CoC",
+      "memberCount": "Family Member Count",
+      "membersCount": "{count} members",
+      "openCocStatus": "Open CoC Status",
+      "colName": "Name",
+      "colEid": "Emirates ID",
+      "colRelation": "Relation",
+      "colAge": "Age",
+      "familyMembersTitle": "Family Members",
+      "relationshipWife": "Wife",
+      "relationshipHusband": "Husband"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "cancelRequest": "Cancel Request",
+      "previous": "Previous",
+      "saveAsDraft": "Save As Draft",
+      "submitRequest": "Submit Request"
+    },
+    "hohChangeReasons": {
+      "CONVICTED": "Convicted",
+      "DECEASED": "Deceased",
+      "HOH_RELEASED": "Head of Household released",
+      "OTHER": "Other"
+    },
+    "step3Review": {
+      "employmentTitle": "Employment & Bank Details",
+      "requestedChangeTitle": "Requested change",
+      "refresh": "Refresh",
+      "employmentStatus": "Employment status",
+      "jobTitle": "Job title",
+      "employerName": "Employer name",
+      "totalMonthlySalary": "Total Monthly Salary",
+      "iban": "IBAN",
+      "employmentDemoStatus": "Employed",
+      "employmentDemoJob": "Project Manager",
+      "employmentDemoEmployer": "ABC Tech Inc.",
+      "employmentDemoSalary": "AED 6,890.00",
+      "employmentDemoIban": "AE 1234 5678 9012",
+      "requestType": "Request type",
+      "source": "Source",
+      "sourceManual": "Manual - Case Manager",
+      "numberOfChanges": "Number of changes",
+      "download": "Download",
+      "downloadPending": "File download will be available after attachments are stored on the server"
+    },
+    "empowermentOptions": {
+      "sector": {
+        "SELF_EMPLOYED": "Self-employed",
+        "PRIVATE_SECTOR": "Private sector",
+        "GOVERNMENT_SECTOR": "Government sector",
+        "SEMI_GOVERNMENT": "Semi-government",
+        "MILITARY": "Military",
+        "POLICE": "Police"
+      },
+      "jobType": {
+        "FEDERAL_GOVERNMENT": "Federal government entity",
+        "AD_POLICE_COMMAND": "Abu Dhabi Police General Command",
+        "NO_INCOME": "No income",
+        "PRIVATE_OTHER_EMIRATE": "Private sector - other emirate",
+        "GOVERNMENT_AD": "Government entity - Abu Dhabi",
+        "PRIVATE_AD": "Private sector - Abu Dhabi",
+        "OTHER_SOURCES": "Other sources"
+      },
+      "housing": {
+        "STAY_IN_FAMILY_HOME": "Plans to stay in the family home",
+        "LEFT_FAMILY_HOME": "Left the family home",
+        "PLANS_LEAVE_FAMILY_HOME": "Plans to live outside the family home soon"
+      }
+    },
+    "step2Change": {
+      "changeNumber": "Change {n}",
+      "changeTypeLabel": "Change type",
+      "changeTypePlaceholder": "Select the request type",
+      "hohReasonLabel": "HoH change reason",
+      "newHohSelectLabel": "New Head of Household",
+      "selectReason": "Select the reason",
+      "selectNewHoh": "Select new head of household",
+      "beneficiaryLabel": "Beneficiary",
+      "selectBeneficiary": "Select the beneficiary",
+      "incomeJustificationLabel": "Justification for this change",
+      "incomeJustificationPlaceholder": "Why this change is needed, and any details that help the application section head decide.",
+      "incomeNotesPlaceholder": "Enter comment",
+      "empowermentDetailsTitle": "Empowerment details (Optional)",
+      "empowermentEmployerLabel": "Employer",
+      "empowermentEmployerPlaceholder": "Enter the Employer name",
+      "empowermentSectorLabel": "Sector",
+      "empowermentSectorPlaceholder": "Select the sector",
+      "empowermentJobTypeLabel": "Job type",
+      "empowermentJobTypePlaceholder": "Select the job type",
+      "empowermentJobTitleLabel": "Job title",
+      "empowermentJobTitlePlaceholder": "Enter the job title",
+      "empowermentSalaryLabel": "Monthly Salary (AED)",
+      "empowermentSalaryPlaceholder": "0",
+      "empowermentWorkDateLabel": "Work Date",
+      "empowermentWorkDatePlaceholder": "DD/MM/YY",
+      "empowermentHousingLabel": "Living situation",
+      "empowermentHousingPlaceholder": "Select the living situation",
+      "currentHohTitle": "Current Head of Household",
+      "newHohTitle": "New Head of Household",
+      "newHohNamePlaceholder": "Name",
+      "justificationLabel": "Justification",
+      "justificationPlaceholder": "Enter justification for this change",
+      "notesLabel": "Notes (optional)",
+      "notesPlaceholder": "Add optional notes",
+      "attachmentsLabel": "Attachments (optional)",
+      "uploadLead": "Drag your file to start uploading",
+      "uploadHint": "(JPEG, JPG, or PDF, max size 5 MB)",
+      "uploadFormatError": "Only JPEG, JPG, or PDF files are allowed.",
+      "uploadSizeError": "Each file must be 5 MB or smaller.",
+      "duplicateReplaceHoh": "This household already has a Replace Head of Household change with the same new Head of Household. Use only one change per new HoH.",
+      "onlyOneReplaceHoh": "Only one Replace Head of Household change is allowed per request. Add other change types in additional changes.",
+      "duplicateChangeType": "This request already includes a “{type}” change. Each change type can only be added once.",
+      "editChange": "Edit change",
+      "saveChange": "Save",
+      "removeChange": "Remove change",
+      "removeAttachment": "Remove file",
+      "uploadComplete": "100%",
+      "uploadOr": "OR",
+      "browseFiles": "Browse files",
+      "addAnotherChange": "Add another change",
+      "genericHint": "Detailed fields for this change type are coming soon.",
+      "roleLabel": "Role",
+      "relationLabel": "Relation",
+      "hohRoleValue": "Head of Household",
+      "nationalityLabel": "Nationality",
+      "nationalityUae": "United Arab Emirates",
+      "genderLabel": "Gender",
+      "genderMale": "Male",
+      "genderFemale": "Female",
+      "relationshipWife": "Wife",
+      "relationshipHusband": "Husband",
+      "emptyValue": "—",
+      "characters": "Characters"
+    },
+    "openCocHold": {
+      "title": "Cannot start a new Request for COC",
+      "lead": "This household has an open Certificate of Compliance (COC) that must be resolved first.",
+      "ssp": "SSP number",
+      "hoh": "Head of household",
+      "cocNumber": "Open COC number",
+      "holdReason": "Hold reason",
+      "note": "Once the open COC is cleared, you can return and submit a new Request for COC for this household.",
+      "backToList": "Back to requests list"
+    }
+  },
+  "openCocHoldStatus": {
+    "PENDING_HOME_VISIT": "Pending home visit",
+    "PENDING_WEALTH_SCREENING": "Pending wealth screening",
+    "RMI": "RMI review",
+    "UNDER_QC_APPROVAL": "Under QC approval",
+    "UNDER_REVIEW": "Under review",
+    "WAITING_REVIEW": "Waiting review",
+    "ON_HOLD": "On hold"
+  },
+  "openCocDetail": {
+    "breadcrumb": "Open CoC",
+    "pageSubtitle": "Review the household open Change of Circumstances and linked Requests for CoC.",
+    "summaryAria": "Open CoC summary",
+    "applicantName": "Applicant Name",
+    "applicationNumber": "Application Number",
+    "totalMembers": "Total Members",
+    "notEligible": "Not Eligible",
+    "supportAmount": "Support Amount",
+    "createdForReasons": "The CoC was created for the following reasons:",
+    "reasonFallback": "Change of circumstances",
+    "comments": "Comments:",
+    "submittedBy": "Submitted by:",
+    "channel": {
+      "caseManager": "Case Manager through the portal",
+      "portalUser": "Portal user",
+      "system": "System"
+    },
+    "linkedTitle": "Linked Requests for CoC",
+    "newBadge": "New",
+    "noLinked": "No linked Requests for CoC yet.",
+    "colRequest": "Request for CoC",
+    "colChangeTypes": "Change types",
+    "colApprovedBy": "Approved by the Application Section Head",
+    "colHowLinked": "How it was linked",
+    "how": {
+      "mergedDuringQc": "Merged during QC (level 1)",
+      "sourceRequest": "Source request for this CoC"
+    },
+    "infoChip": {
+      "newInformation": "New Information",
+      "source": "Source"
+    },
+    "requestProcess": "Request process",
+    "cocType": "CoC type",
+    "status": "Status",
+    "underQc": "Under QC",
+    "process": {
+      "cocFromAssessor": "COC from the Assessor",
+      "cocRegular": "CoC_Regular"
+    },
+    "waitingTitle": "Request waiting for a decision",
+    "householdTitle": "Household members",
+    "householdSubtitle": "Members recorded on the household linked to this open CoC.",
+    "colMember": "Member",
+    "colEid": "Emirates ID",
+    "colRelationship": "Relationship",
+    "colRole": "Role",
+    "headOfHousehold": "Head of household",
+    "member": "Member",
+    "hint": "Return to your <link>requests list</link> when finished reviewing this open CoC.",
+    "notFoundTitle": "Open CoC not found",
+    "notFoundSubtitle": "This CoC reference could not be loaded.",
+    "notFoundBody": "Check the CoC number or return to the requests list.",
+    "review": {
+      "awaitingDecision": "Application is awaiting decision.",
+      "awaitingStage": "BA Section Head Approval.",
+      "assignedSince": "Assigned since",
+      "applicationProcess": "Application Process",
+      "newApplication": "New Application",
+      "applicationStatus": "Application Status",
+      "underQc": "Under QC",
+      "submissionChannel": "Submission Channel",
+      "bankStatementNote": "Bank Statement is not applicable for reassessment",
+      "caseType": "Application Case type",
+      "requestForCoc": "Request for Change of Circumstance",
+      "caseTypeAutoDetected": "The case type was automatically detected and set by the system.",
+      "learnWhy": "Learn Why?",
+      "changeCaseType": "Change Case Type",
+      "contractStatus": "Contract status",
+      "contractSigned": "Contract Signed",
+      "contractSignedEmiratesId": "Contract signed using by EmiratesId: On",
+      "viewContract": "View Contract",
+      "manageContract": "Manage Contract",
+      "declarationStatus": "Declaration Status",
+      "declarationsSigned": "Declarations Signed",
+      "declSignedCount": "9/9 Declarations Signed",
+      "declRepresentativeCount": "4/9 Signed by Representative",
+      "declPendingCount": "0/9 Pending Signatures",
+      "declExcludedCount": "2/11 Members Excluded",
+      "manageDeclarations": "Manage Declarations",
+      "wealthTestStatus": "Wealth test status",
+      "wealthNotRequired": "Not Required",
+      "totalStocks": "Total Stocks: 0",
+      "totalStockMarketValue": "Total market value of stocks: 0",
+      "noActiveWealthTests": "No Active Wealth Tests available",
+      "wealthManageHint": "Wealth test status can be only managed on application conclusion.",
+      "siteVisitResults": "Site Visit results",
+      "notRequired": "Not Required",
+      "viewPastVisits": "View Past Visits",
+      "scheduledVisitDate": "Scheduled visit date",
+      "lastVisitDate": "Last visit date",
+      "sectionNav": "Application sections",
+      "navSummary": "Summary",
+      "navMembers": "Members and Contacts",
+      "navAddress": "Household Address",
+      "navIncome": "Income verification",
+      "navWealth": "Household Wealth",
+      "navEligibility": "Eligibility Assessments",
+      "navDocuments": "Supporting documents",
+      "navEnforcement": "Enforcement Cases",
+      "quickLinks": "Quick links",
+      "quickLinksEventLogs": "Event Logs",
+      "quickLinksPreviousBenefits": "Previous Benefit Requests",
+      "documentsTitle": "Documents",
+      "uploadDocument": "Upload Document",
+      "latestVersion": "Latest Version",
+      "viewDoc": "View document",
+      "downloadDoc": "Download document",
+      "refreshDoc": "Refresh document",
+      "docWaterBill": "Water and Electricity Bill",
+      "docSalary": "Salary Certificate",
+      "docFamilyConsent": "Family Consent",
+      "docProofHoh": "Proof Of HOH",
+      "docWealthDeclaration": "Wealth declaration",
+      "docBankStatement": "Bank Statement",
+      "sectionPlaceholder": "This section will be available in a later release."
+    }
+  },
+  "rcocOutcome": {
+    "requestReviewBreadcrumb": "Request Review",
+    "householdLoadFailed": "Could not load household details for this request.",
+    "backToList": "Back To List",
+    "editAndResubmit": "Edit & resubmit",
+    "pendingBaSh": {
+      "pageSubtitle": "Your request is with your Beneficiary Affairs Section Head for approval.",
+      "statusChip": "Pending BA Section Head approval",
+      "matrixBanner": "This request is pending the BA Section Head approval ({name}) per Reporting Matrix.",
+      "matrixBannerRich": "This request is pending the BA Section Head approval (<emphasis>{name}</emphasis> ) per Reporting Matrix.",
+      "matrixBannerRichWithGo": "This request is pending the BA Section Head approval (<emphasis>{name}</emphasis>) per Reporting Matrix. <goToDecision>Go to decision</goToDecision>",
+      "matrixBannerNoName": "This request is pending the BA Section Head approval per Reporting Matrix.",
+      "matrixBannerNoNameWithGo": "This request is pending the BA Section Head approval per Reporting Matrix. <goToDecision>Go to decision</goToDecision>",
+      "goToDecision": "Go to decision",
+      "heroTitle": "Pending BA Section Head approval",
+      "heroLead": "You will be notified when a decision is made. No action is required from you right now."
+    },
+    "commentSheet": {
+      "singleTitle": "Comments",
+      "allTitle": "View all comments",
+      "subtitle": "Notes and reasons logged during request review.",
+      "action": "Action",
+      "by": "By",
+      "role": "Role",
+      "dateTime": "Date and time",
+      "comment": "Comment",
+      "copyText": "Copy text",
+      "noComment": "No comment was recorded for this action.",
+      "allEmpty": "No comments have been recorded on this request yet.",
+      "close": "Close"
+    },
+    "approvalTrail": {
+      "sectionTitle": "Approval trail",
+      "viewAllComments": "View All Comments",
+      "view": "View",
+      "columns": {
+        "action": "Action",
+        "by": "By",
+        "role": "Role",
+        "dateTime": "Date & time",
+        "comment": "Comment"
+      },
+      "roles": {
+        "caseManager": "Case Manager",
+        "baSectionHead": "Beneficiary Affairs Section Head",
+        "baDirector": "Beneficiary Affairs Director",
+        "apSectionHead": "Application Section Head",
+        "system": "System"
+      },
+      "actions": {
+        "created": "Request for CoC created",
+        "draftSaved": "Request saved as draft",
+        "submitted": "Request for CoC submitted",
+        "resubmitted": "Request for CoC resubmitted",
+        "baApproved": "Approved by BA Section Head",
+        "returned": "Returned to the Case Manager for changes",
+        "baRejected": "Request for CoC rejected by BA",
+        "baReassigned": "Reassigned to another Section Head",
+        "forwardedAp": "Forwarded to Applications",
+        "heldOpenCoc": "Waiting for open CoC",
+        "holdReleased": "Open CoC hold released",
+        "apPicked": "Picked by Application Section Head",
+        "apReleased": "Released to Applications queue",
+        "apForceReleased": "Force released by Applications Supervisor",
+        "apApproved": "Approved by Applications",
+        "apRejected": "Rejected by Applications",
+        "mergedOpenCoc": "Merged into the open CoC",
+        "cocCreated": "Certificate of Compliance created",
+        "draftCancelled": "Draft cancelled",
+        "generic": "Request updated"
+      }
+    },
+    "returned": {
+      "pageSubtitle": "Your Section Head returned this request for changes.",
+      "statusChip": "Request returned for changes",
+      "alertTitle": "Request for CoC returned for changes",
+      "alertLead": "Your Section Head requested updates on this Request for CoC. Review the comment below, update the details, and resubmit.",
+      "heroTitle": "Returned to the case manager for changes",
+      "heroLead": "Review the comments below, update the request, and resubmit when ready."
+    },
+    "rejected": {
+      "pageSubtitle": "This request for CoC was rejected.",
+      "statusChip": "Request rejected",
+      "alertTitle": "Request for CoC rejected",
+      "alertLeadFallback": "See the decision comments in the approval trail below.",
+      "heroTitle": "Request for CoC rejected",
+      "heroLead": "See the decision comments below. This request cannot proceed without a new submission if your process allows it."
+    },
+    "waitingOpenCoc": {
+      "pageSubtitle": "This request is on hold until the household open CoC is no longer in a blocking status.",
+      "statusChip": "Waiting for open CoC",
+      "alertTitle": "Waiting for the open CoC",
+      "alertLeadWithStatus": "The household has an open CoC ({statusLine}). This request moves forward automatically when that CoC is no longer pending home visit, pending wealth screening, or RMI.",
+      "alertLeadLoading": "Loading household open CoC details…",
+      "openCocBadge": "Waiting for the open CoC",
+      "heroTitle": "Waiting for the CoC",
+      "heroLead": "The request is held until the blocking open CoC steps complete. It will then continue to Applications or complete CoC creation if already approved there."
+    },
+    "mergedOpenCoc": {
+      "pageSubtitle": "This request was merged into the household open CoC process.",
+      "statusChip": "Merged into open CoC",
+      "listStatus": "Merged into the open CoC",
+      "alertTitle": "The Request for CoC was merged into the open CoC",
+      "alertLead": "The household had an open CoC in a non-blocking status (for example Under QC or Under review), so no new CoC was created. Track progress using the linked open CoC reference.",
+      "underQcBadge": "Under QC",
+      "openCocCta": "Open CoC",
+      "heroTitle": "Merged into the open CoC",
+      "heroLead": "Track progress using the linked open CoC reference on the household record."
+    },
+    "cocUnderQc": {
+      "pageSubtitle": "Applications is reviewing this request (CoC under QC).",
+      "statusChip": "CoC under QC",
+      "alertTitle": "Pending Application Section Head approval",
+      "alertLead": "Your request is with the Applications team for quality checks and approval.",
+      "heroTitle": "CoC under QC",
+      "heroLead": "Your request is with the Applications team for quality checks and approval."
+    },
+    "cocCreated": {
+      "pageSubtitle": "The Certificate of Compliance has been created.",
+      "statusChip": "CoC created",
+      "heroTitle": "CoC created successfully",
+      "heroLead": "This change of circumstances request is complete. The linked CoC is available on the household record."
+    },
+    "comments": {
+      "sectionTitle": "Decision comments",
+      "collapse": "Show fewer comments",
+      "expand": "Show all {count} comments",
+      "unknownActor": "Reviewer"
+    }
+  },
+  "decisions": {
+    "approve": "Approve",
+    "sendBack": "Send back",
+    "reject": "Reject",
+    "reassign": "Reassign",
+    "assignToMe": "Assign to me",
+    "release": "Release to group",
+    "forceRelease": "Force release",
+    "commentRequired": "Comment is required",
+    "baSh": {
+      "title": "Your decision",
+      "hint": "Comments are required to Reject or Send Back.",
+      "approve": {
+        "label": "Approve request",
+        "description": "Forward to Applications (or hold if an open CoC exists)."
+      },
+      "reject": {
+        "label": "Reject request",
+        "description": "Decline and close this request permanently"
+      },
+      "return": {
+        "label": "Request changes",
+        "description": "Send back to the Case Manager for updates"
+      },
+      "commentLabel": "Section Head comment",
+      "commentPlaceholder": "Add any details the case manager should know.",
+      "characters": "Characters {count} / {max}",
+      "submitApprove": "Approve request",
+      "submitReject": "Reject request",
+      "submitReturn": "Send back to Case Manager",
+      "confirmDecision": "Confirm decision",
+      "submitError": "Could not save your decision. Try again."
+    },
+    "apSh": {
+      "title": "Your decision",
+      "hint": "A comment is required to reject this request.",
+      "approve": {
+        "label": "Approve request",
+        "description": "Create a new CoC, or merge into the household open CoC when that CoC is non-blocking."
+      },
+      "reject": {
+        "label": "Reject request",
+        "description": "Decline and close this request permanently"
+      },
+      "commentLabel": "Application Section Head comment",
+      "commentPlaceholder": "Add any details the case manager should know.",
+      "characters": "Characters {count} / {max}",
+      "confirmDecision": "Confirm decision",
+      "assignToMe": "Assign to me",
+      "release": "Release to queue",
+      "forceRelease": "Force release",
+      "forceReleaseTitle": "Force release assignment",
+      "forceReleaseHint": "Provide a reason to return this request to the Applications group queue.",
+      "commentRequired": "Comment is required",
+      "submitError": "Could not save your decision. Try again.",
+      "pickError": "Could not assign this request. Try again.",
+      "releaseError": "Could not release this request. Try again."
+    }
+  },
+  "banners": {
+    "unassigned": "This request is unassigned in the Applications group queue.",
+    "assignedYou": "This request is assigned to you.",
+    "peerLocked": "Another Application Section Head has picked this request.",
+    "holdWarning": "This household has an open CoC on hold."
+  },
+  "unauthorized": {
+    "title": "Access denied",
+    "description": "Your selected role is not permitted to access the RCOC portal."
+  }
+}

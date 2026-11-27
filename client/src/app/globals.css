@@ -1,0 +1,255 @@
+@import "tailwindcss";
+@import "dirham/css";
+
+@theme inline {
+  --color-background: #fcfcfc;
+  --color-foreground: #1f1b16;
+  --color-panel: #ffffff;
+  --color-primary: #bf8521;
+  --color-primary-dark: #442b00;
+  --color-earth: #442b00;
+  --color-primary-light: #eee7dd;
+  --color-surface: #faf7f2;
+  --color-muted: #635d57;
+  --color-brown: #6f5b40;
+  --color-crumb: #bfa889;
+  --color-sand: #faf5f0;
+  --color-line: #e6d6bf;
+  --color-success: #1d6b36;
+  --color-danger: #a1242f;
+  --color-warning: #ffc107;
+  --color-border: #e3dbd3;
+  --color-portal: #2b2218;
+  --font-sans: var(--font-ui);
+}
+
+:root {
+  /* RFCOC / ADSSA Figma palette (frame 10:3187) */
+  --rcoc-portal: #2b2218;
+  --rcoc-sand: #faf5f0;
+  --rcoc-page: #fcfcfc;
+  --rcoc-gold: #bf8521;
+  --rcoc-earth: #442b00;
+  --rcoc-brown: #6f5b40;
+  --rcoc-crumb: #bfa889;
+  --rcoc-placeholder: #b6a99b;
+  --rcoc-hairline: #e6d6bf;
+  --rcoc-action-bar: #ebe2d5;
+  --color-row-bg: #f8f3ed;
+  --color-banner-info-bg: #eef4fb;
+  --color-banner-info-text: #1a4d7a;
+  --color-banner-info-border: #c5d9ed;
+  --color-banner-warning-bg: #fde8e8;
+  --color-banner-warning-text: #842029;
+  --color-banner-assigned-bg: #eef4fb;
+  --color-banner-unassigned-bg: #fff4dc;
+  --color-banner-peer-bg: #eceae8;
+  --dashboard-max: 1240px;
+  --dashboard-pad: 6.95%;
+  --dashboard-header-main-gap: 1.5rem;
+  --radius-md: 8px;
+  --font-ui-en: var(--font-noto-sans), "Noto Sans", system-ui, sans-serif;
+  --font-ui-ar: var(--font-noto-kufi), "Noto Kufi Arabic", var(--font-noto-sans), system-ui, sans-serif;
+  --font-ui: var(--font-ui-en);
+}
+
+html[dir="rtl"],
+.app-locale-ar {
+  --font-ui: var(--font-ui-ar);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-ui), system-ui, sans-serif;
+}
+
+.app-locale-ar,
+.app-locale-ar .gateway-home,
+.app-locale-ar .figma-hub,
+.app-locale-ar .dashboard-shell,
+.app-locale-ar .figma-rcoc-wizard,
+html[dir="rtl"] .figma-hub,
+html[dir="rtl"] .dashboard-shell,
+html[dir="rtl"] .figma-rcoc-wizard {
+  font-family: var(--font-ui-ar);
+}
+
+.app-locale-ar input,
+.app-locale-ar textarea,
+.app-locale-ar select,
+.app-locale-ar button,
+.app-locale-ar .figma-hub__field-input,
+.app-locale-ar .figma-wizard-field-sand,
+.app-locale-ar .figma-wizard-lookup-row__input,
+.app-locale-ar .figma-wizard-list-select__trigger,
+.app-locale-ar .figma-wizard-list-select__option,
+.app-locale-ar .figma-wizard-list-select__panel-title,
+.app-locale-ar .hub-sidesheet-dropdown__trigger,
+.app-locale-ar .hub-sidesheet-dropdown__item,
+.app-locale-ar .figma-date-picker,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select,
+html[dir="rtl"] .figma-hub__field-input,
+html[dir="rtl"] .figma-wizard-field-sand,
+html[dir="rtl"] .figma-wizard-list-select__trigger,
+html[dir="rtl"] .figma-wizard-list-select__option,
+html[dir="rtl"] .hub-sidesheet-dropdown__trigger,
+html[dir="rtl"] .hub-sidesheet-dropdown__item,
+html[dir="rtl"] .figma-date-picker {
+  font-family: var(--font-ui-ar);
+}
+
+/* Salary / amounts: LTR Western digits; align to end in RTL shell */
+.figma-wizard-field-sand--amount {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: end;
+}
+
+html[dir="ltr"] .figma-wizard-field-sand--amount {
+  text-align: start;
+}
+
+.dirham-amount {
+  font-family: var(--font-dirham), "Dirham", var(--font-noto-sans), system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.dashboard-shell {
+  width: 100%;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .dashboard-shell {
+    padding-left: var(--dashboard-pad);
+    padding-right: var(--dashboard-pad);
+  }
+}
+
+.dashboard-inner {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: var(--dashboard-max);
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: #fcfcfc;
+}
+
+.app-shell > main {
+  flex: 1;
+}
+
+.figma-hub__page-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #442b00;
+}
+
+.figma-hub__page-subtitle {
+  margin: 0 0 2rem;
+  font-size: 13px;
+  font-weight: 500;
+  color: #bfa889;
+}
+
+.figma-hub__crumbs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.figma-hub__crumbs-link {
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-size: 13px;
+  font-weight: 600;
+  color: #bfa889;
+  text-decoration: none;
+}
+
+.figma-hub__crumbs-link:hover {
+  color: #bf8521;
+}
+
+.figma-hub__crumbs-current--workflow {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: #bf8521;
+}
+
+.figma-hub__brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 96px;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e6d6bf;
+}
+
+.figma-hub__sector-title {
+  margin: 0 0 1rem;
+  font-size: 20px;
+  font-weight: 600;
+  color: #442b00;
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 1px solid #e3dbd3;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  padding: 24px;
+}
+
+.role-card__label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #442b00;
+}
+
+.role-card__meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6f5b40;
+}
+
+.role-card__section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #675d50;
+  margin-bottom: 0.25rem;
+}
+
+.role-card__list {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1f1b16;
+}
+
+.role-card__flow {
+  margin-top: 0.25rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-md);
+  background: #faf5f0;
+  font-size: 12px;
+  color: #4f453a;
+}
